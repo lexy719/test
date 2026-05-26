@@ -1,0 +1,212 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    margin: 0;
+    font-family: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: #f0ebe3;
+    color: #0a0a0a;
+}
+
+code, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.font-display {
+    font-family: 'Archivo Black', 'Archivo', sans-serif;
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 0.92;
+}
+
+@layer base {
+    :root {
+        --background: 36 25% 92%;
+        --foreground: 0 0% 4%;
+        --card: 36 25% 96%;
+        --card-foreground: 0 0% 4%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 0 0% 3.9%;
+        --primary: 0 0% 9%;
+        --primary-foreground: 0 0% 98%;
+        --secondary: 36 20% 88%;
+        --secondary-foreground: 0 0% 9%;
+        --muted: 36 15% 85%;
+        --muted-foreground: 0 0% 35%;
+        --accent: 0 84% 55%;
+        --accent-foreground: 0 0% 98%;
+        --destructive: 0 84.2% 55%;
+        --destructive-foreground: 0 0% 98%;
+        --border: 0 0% 12%;
+        --input: 0 0% 89.8%;
+        --ring: 0 0% 3.9%;
+        --radius: 0.25rem;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply bg-background text-foreground;
+    }
+}
+
+/* Grid paper background */
+.grid-bg {
+    background-image:
+        linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+}
+
+.grid-bg-dense {
+    background-image:
+        linear-gradient(to right, rgba(0, 0, 0, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+.cream-bg {
+    background-color: #f0ebe3;
+}
+
+.cream-bg-2 {
+    background-color: #ece5d8;
+}
+
+/* Marquee ticker */
+@keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.ticker-track {
+    animation: ticker 60s linear infinite;
+}
+
+/* Blink */
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0.2; }
+}
+.blink {
+    animation: blink 1.4s ease-in-out infinite;
+}
+
+/* Score bar segments */
+.score-seg {
+    display: inline-block;
+    width: 10px;
+    height: 14px;
+    margin-right: 2px;
+    background: #0a0a0a;
+}
+.score-seg.off {
+    background: rgba(0,0,0,0.12);
+}
+
+/* Tape labels (rotated stickers) */
+.tape {
+    background: #fff;
+    border: 1px solid #0a0a0a;
+    padding: 2px 8px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.15);
+}
+
+/* Hard shadow */
+.hard-shadow {
+    box-shadow: 6px 6px 0 rgba(0,0,0,0.92);
+}
+.hard-shadow-sm {
+    box-shadow: 3px 3px 0 rgba(0,0,0,0.92);
+}
+
+/* Red highlight block */
+.red-mark {
+    background: #ef3b2c;
+    color: #fff;
+    padding: 0 0.15em;
+    display: inline-block;
+}
+
+/* Section dividers */
+.dotline {
+    border-top: 1px dashed rgba(0,0,0,0.3);
+}
+
+/* Buttons */
+.btn-brutal {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-brutal:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 rgba(0,0,0,0.92);
+}
+.btn-brutal:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.92);
+}
+
+/* Avatar mini squares */
+.avatar-mini {
+    width: 26px;
+    height: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    border: 1px solid #0a0a0a;
+}
+
+/* Subtle paper texture using noise */
+.paper {
+    background-color: #f0ebe3;
+    background-image:
+        radial-gradient(rgba(0,0,0,0.025) 1px, transparent 1px),
+        radial-gradient(rgba(0,0,0,0.02) 1px, transparent 1px);
+    background-size: 6px 6px, 11px 11px;
+    background-position: 0 0, 3px 3px;
+}
+
+@layer base {
+    [data-debug-wrapper="true"] {
+        display: contents !important;
+    }
+    [data-debug-wrapper="true"] > * {
+        margin-left: inherit;
+        margin-right: inherit;
+        margin-top: inherit;
+        margin-bottom: inherit;
+        padding-left: inherit;
+        padding-right: inherit;
+        padding-top: inherit;
+        padding-bottom: inherit;
+        column-gap: inherit;
+        row-gap: inherit;
+        gap: inherit;
+        border-left-width: inherit;
+        border-right-width: inherit;
+        border-top-width: inherit;
+        border-bottom-width: inherit;
+        border-left-style: inherit;
+        border-right-style: inherit;
+        border-top-style: inherit;
+        border-bottom-style: inherit;
+        border-left-color: inherit;
+        border-right-color: inherit;
+        border-top-color: inherit;
+        border-bottom-color: inherit;
+    }
+}
